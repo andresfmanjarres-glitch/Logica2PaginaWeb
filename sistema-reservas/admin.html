@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Administración - Sistema de Reservas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/rooms.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="site-navbar">
+    <div class="nav-left">
+      <div class="site-logo">
+        <img src="https://www.uniamazonia.edu.co/inicio/images/Programas/LogoSuperior.jpg" alt="UA logo" />
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="user-name" id="user-info">Invitado</div>
+      <button class="btn logout" id="logout-btn">Cerrar sesión</button>
+    </div>
+    <div class="navbar-texture"></div>
+  </header>
+
+  <div class="admin-layout">
+    <main class="admin-main">
+      <section class="admin-hero">
+        <div>
+          <h2>Administrar Salas</h2>
+          <p>Gestiona las salas del campus fácilmente</p>
+        </div>
+      </section>
+      <section class="admin-content">
+      <section class="left">
+      <h2 style="margin-top:0">Salas</h2>
+
+      <section class="admin-create">
+        <h3>Crear nueva sala</h3>
+        <form id="create-room-form" class="create-form">
+          <div class="form-row">
+            <label for="room-name">Nombre</label>
+            <input id="room-name" type="text" required />
+          </div>
+          <div class="form-row">
+            <label for="room-desc">Descripción</label>
+            <textarea id="room-desc" rows="3" required></textarea>
+          </div>
+          <div class="form-row form-grid">
+            <div>
+              <label for="room-capacity">Capacidad</label>
+              <input id="room-capacity" type="number" min="1" required />
+            </div>
+            <div>
+              <label for="room-piso">Piso <span style="color:#d00">*</span></label>
+              <input id="room-piso" type="text" required />
+            </div>
+          </div>
+          <div class="form-row form-grid">
+            <div>
+              <label for="room-bloque">Bloque (opcional)</label>
+              <input id="room-bloque" type="text" />
+            </div>
+            <div>
+              <label for="room-estado">Estado</label>
+              <select id="room-estado" required>
+                <option value="disponible">Disponible</option>
+                <option value="ocupado">Ocupado</option>
+                <option value="mantenimiento">Mantenimiento</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row form-grid">
+            <div>
+              <label for="room-opening">Horario apertura</label>
+              <input id="room-opening" type="time" required />
+            </div>
+            <div>
+              <label for="room-closing">Horario cierre</label>
+              <input id="room-closing" type="time" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="room-image-file">Imagen (subir archivo)</label>
+            <div id="image-dropzone" class="drag-drop">Sube o arrastra una imagen aquí (PNG, JPG)</div>
+            <input id="room-image-file" type="file" accept="image/*" style="display:none" />
+            <div class="image-preview"><img id="room-image-preview" style="display:none; max-width:260px; margin-top:8px; border-radius:8px;"/></div>
+          </div>
+          <div class="form-row">
+            <label for="room-sede">Sede / Etiqueta</label>
+            <select id="room-sede" required>
+              <option value="Amazonica">Amazonica</option>
+              <option value="Sede Centro">Sede Centro</option>
+              <option value="Sede Porvenir">Sede Porvenir</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="room-tipo">Tipo de sala</label>
+            <select id="room-tipo" required>
+              <optgroup label="Salas de Sistemas (Cómputo)">
+                <option>Salas de Sistemas (Cómputo)</option>
+              </optgroup>
+              <optgroup label="Salas de Conferencias y Reuniones (Regionales)">
+                <option>Sala Amazonas</option>
+                <option>Sala Yarí</option>
+                <option>Sala Caquetá</option>
+                <option>Sala Guaviare</option>
+                <option>Sala Putumayo</option>
+              </optgroup>
+              <optgroup label="Nombres de Fauna/Flora">
+                <option>Sala Pirarocú</option>
+                <option>Sala Arawana</option>
+                <option>Sala Guacamayas</option>
+                <option>Sala Flora (104)</option>
+                <option>Sala Biodiversidad (105)</option>
+              </optgroup>
+              <optgroup label="Culturales / Indígenas">
+                <option>Sala Uitoto</option>
+                <option>Sala Coreguajes</option>
+              </optgroup>
+              <optgroup label="Otras">
+                <option>Sala de Profesores</option>
+                <option>Sala de Audiencias</option>
+                <option>Salas de videoconferencia</option>
+              </optgroup>
+              <optgroup label="Ubicación especial">
+                <option>Salas en la Biblioteca Central</option>
+                <option>Salas en Laboratorios</option>
+                <option>Auditorios Principales</option>
+              </optgroup>
+            </select>
+          </div>
+          <div style="margin-top:8px; text-align:right;">
+            <button type="submit" class="btn primary">Crear sala (pendiente)</button>
+          </div>
+          <div id="create-status" class="create-status" aria-live="polite" style="margin-top:8px;color:#333;font-size:0.95rem;"></div>
+        </form>
+      </section>
+      <div id="rooms-admin-list"></div>
+      <h3>Todas las salas</h3>
+      <div id="rooms-gallery" class="rooms-grid"></div>
+      <div style="margin-top:18px;">
+        <div class="table-card">
+          <table id="rooms-table" class="rooms-table">
+            <thead><tr><th>Imagen</th><th>Nombre</th><th>Sede / Etiqueta</th><th>Capacidad</th><th>Piso</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="right">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="margin:0;">Reservas pendientes</h2>
+        <button id="btn-clean-approved" class="btn danger-outline" style="padding:8px 12px;font-size:0.9rem;">🗑️ Limpiar aprobadas</button>
+      </div>
+      <div id="pending-list"></div>
+    </section>
+    </div> <!-- end admin-content -->
+    </main> <!-- end admin-main -->
+  </div> <!-- end admin-layout -->
+
+  <!-- Modal raíz para detalle/edición de sala (admin) -->
+  <div id="room-detail-modal" class="modal-root" style="display:none;"></div>
+  <!-- Panel lateral para detalle/edición (admin) -->
+  <div id="room-detail-panel" class="room-detail-panel" aria-hidden="true"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estudiante - Sistema de Reservas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/estudiante.css">
+  <link rel="stylesheet" href="css/rooms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    body { background: #f5f1eb !important; }
+  </style>
+</head>
+<body>
+  <header class="site-navbar">
+    <div class="nav-left">
+      <div class="site-logo">
+        <img src="https://www.uniamazonia.edu.co/inicio/images/Programas/LogoSuperior.jpg" alt="UA logo" />
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="user-name" id="user-info"></div>
+      <button class="btn logout" id="logout-btn">Cerrar sesión</button>
+    </div>
+    <div class="navbar-texture"></div>
+  </header>
+  <main>
+    <!-- Hero / Intro -->
+    <section class="hero" style="background:linear-gradient(135deg, #d9dacc 100%);">
+      <div class="hero-inner">
+        <div style="display:flex;align-items:center;gap:40px;flex-direction:row;max-width:1200px;">
+          <!-- Lado izquierdo: Texto e ícono -->
+          <div style="flex:1;min-width:300px;">
+            <h1 style="font-size:2.2rem;margin:0 0 12px 0;color:#000;font-weight:700;">Reserva espacios en la Universidad de la Amazonia</h1>
+            <p style="margin:0 0 24px 0;color:#222;font-size:1.05rem;line-height:1.6;">La Universidad de la Amazonia ofrece a la comunidad universitaria un servicio integral de reserva de espacios académicos y de estudio en todas sus sedes y campus. Este sistema facilita el acceso a salas de estudio, laboratorios, espacios colaborativos y multimedia para estudiantes de todas las carreras y programas académicos.</p>
+            
+            <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(0,0,0,0.2);">
+              <h3 style="color:#000;margin:0 0 12px 0;font-size:1rem;">¿Cómo funciona la reserva?</h3>
+              <p style="margin:0 0 16px 0;color:#222;font-size:0.95rem;">Este es un servicio que permite el uso de espacios académicos y de estudio en nuestras instalaciones. Los espacios están disponibles para actividades documentales, trabajo colaborativo, investigación y desarrollo de proyectos educativos que requieren ambientes adecuados.</p>
+              
+              <h3 style="color:#000;margin:16px 0 12px 0;font-size:1rem;">¿Quién puede acceder?</h3>
+              <p style="margin:0;color:#222;font-size:0.95rem;"><strong>Estudiantes de pregrado, posgrado, profesores y personal administrativo.</strong></p>
+            </div>
+          </div>
+          
+          <!-- Lado derecho: Sedes y Requisitos -->
+          <div style="flex:1;background:rgba(0,0,0,0.05);padding:24px;border-radius:12px;backdrop-filter:blur(10px);">
+            <h3 style="color:#000;margin:0 0 16px 0;font-size:1.05rem;">📍 Nuestras Sedes</h3>
+            <ul style="margin:0;padding:0;list-style:none;color:#222;font-size:0.95rem;">
+              <li style="margin-bottom:10px;">🏫 Sede Porvenir (Principal)</li>
+              <li style="margin-bottom:10px;">🏢 Sede Centro (Florencia)</li>
+            </ul>
+            
+            <h3 style="color:#000;margin:20px 0 16px 0;font-size:1.05rem;">✅ Requisitos</h3>
+            <ul style="margin:0;padding:0;list-style:none;color:#222;font-size:0.95rem;">
+              <li style="margin-bottom:8px;">✓ Ser usuario activo de la Universidad</li>
+              <li style="margin-bottom:8px;">✓ Realizar la reserva a través del sistema</li>
+              <li style="margin-bottom:8px;">✓ Disponibilidad según calendario académico</li>
+              <li>✓ Respetar horarios y condiciones de uso</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buscador y filtros compacto (mobile fallback) -->
+    <section class="controls" style="margin-top:14px;max-width:1200px;margin-left:auto;margin-right:auto;">
+      <div id="tag-filters" class="tag-filters">
+        <button class="tag active" data-tag="Todo">Todo</button>
+        <button class="tag" data-tag="Amazonica">Sede Amazónica</button>
+        <button class="tag" data-tag="Sede Porvenir">Sede Porvenir</button>
+        <button class="tag" data-tag="Sede Centro">Sede Centro</button>
+      </div>
+    </section>
+
+    <!-- Carrusel / destacadas -->
+    <section id="carousel-section" class="carousel-section">
+      <h3>Salas destacadas</h3>
+      <div class="carousel">
+        <button id="carousel-prev" class="carousel-btn">‹</button>
+        <div id="carousel-track" class="carousel-track"></div>
+        <button id="carousel-next" class="carousel-btn">›</button>
+      </div>
+    </section>
+
+    <!-- Calendario dinámico por día (06:00 - 22:00) -->
+    <section id="schedule-section" class="schedule-section">
+      <h3>Disponibilidad diaria</h3>
+      <div class="schedule-controls">
+        <label>Fecha: <input id="schedule-date" type="date" /></label>
+        <label>Filtrar por sede:
+          <select id="schedule-sede">
+            <option value="all">Todas</option>
+            <option value="Amazonica">Amazonica</option>
+            <option value="Sede Centro">Sede Centro</option>
+            <option value="Sede Porvenir">Sede Porvenir</option>
+          </select>
+        </label>
+      </div>
+      <div id="schedule-grid" class="schedule-grid"></div>
+    </section>
+
+    <!-- Lista de salas -->
+    <section>
+      <h2>Salas disponibles</h2>
+      <div id="rooms-container" class="rooms-grid"></div>
+    </section>
+
+    <section>
+      <h2>Mis reservas</h2>
+      <div id="my-reservations"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background: linear-gradient(135deg,  #2E7D32 0%, #37813b); color: #fff; padding: 24px; text-align: center; margin-top: 40px; border-top: 4px solid #5cc5b8;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <div style="flex: 1; text-align: left; font-size: 0.9rem; line-height: 1.4;">
+        <strong style="display: block; font-size: 1rem; margin-bottom: 4px;">Universidad de la Amazonia</strong>
+        Sistema de Reserva de Espacios Académicos
+      </div>
+      <div style="text-align: right; font-size: 0.85rem;">
+        <div>© 2026 - Todos los derechos reservados</div>
+        <div style="font-size: 0.8rem; margin-top: 4px;">Florencia, Caquetá, Colombia</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle de sala (se inyecta dinámicamente) -->
+  <div id="room-detail-modal" class="modal-root" style="display:none"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>

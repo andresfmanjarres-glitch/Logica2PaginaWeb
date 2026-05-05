@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Reservas - Universidad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <main>
+    <div class="auth-container">
+      <div class="auth-wrapper">
+        <div class="logo-circle">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlWfCzGkdeiallVa-7lUbjlZxuHCbIn4uMdA&s" alt="UA logo" />
+        </div>
+        
+        <h1 class="university-title">Sistema de Información Misional de la<br>Universidad de la Amazonia</h1>
+        
+        <div class="divider-line"></div>
+        
+        <form id="login-form" class="login-form">
+          <div class="form-group">
+            <input id="login-email" type="email" placeholder="Usuario" required />
+          </div>
+          <div class="form-group password-group">
+            <input id="login-password" type="password" placeholder="Contraseña" required />
+            <button type="button" class="toggle-password" id="toggle-password-btn" title="Mostrar/ocultar contraseña">
+              👁️
+            </button>
+          </div>
+          <div class="form-group checkbox">
+            <input type="checkbox" id="remember-session" />
+            <label for="remember-session">No cerrar sesión</label>
+          </div>
+          <button type="submit" class="btn-login">Ingresar</button>
+        </form>
+        
+        <div class="footer-links">
+          <a href="#forgot">¿Olvidó su nombre de usuario?</a>
+          <a href="#forgot">¿Olvidó su contraseña?</a>
+          <a href="#help">¿Necesitas ayuda?</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p style="margin: 0;">Copyright © 2026 Universidad de la Amazonia</p>
+    <p style="margin: 5px 0 0 0; font-size: 0.85rem;">Departamento de tecnologías de la información</p>
+    <p style="margin: 5px 0 0 0; font-size: 0.85rem;">Área de investigación y desarrollo</p>
+  </footer>
+
+  <!-- Firebase (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

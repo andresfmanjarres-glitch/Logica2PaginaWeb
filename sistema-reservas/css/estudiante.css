@@ -1,0 +1,117 @@
+body { margin:0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#fbfbfb; display:flex; flex-direction:column; min-height:100vh; }
+main { flex:1; }
+
+.hero-inner { max-width:1200px; margin:0 auto; padding:40px 24px; }
+
+#rooms-container { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; padding:20px; max-width:1400px; margin:0 auto; }
+
+.room-card { background:#fff; padding:12px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06); transition:all 0.3s ease; }
+.room-card:hover { box-shadow:0 8px 16px rgba(0,0,0,0.1); transform:translateY(-2px); }
+.room-card img { width:100%; height:150px; object-fit:cover; border-radius:6px; }
+
+.btn { padding:10px 14px; border-radius:6px; cursor:pointer; border:none; font-weight:500; transition:all 0.2s ease; font-size:0.95rem; }
+.btn.reserve { background:#10b981; color:#fff; }
+.btn.reserve:hover { background:#059669; }
+
+/* Mis reservas */
+#my-reservations { max-width:1200px; margin:20px auto; padding:20px; }
+#my-reservations h3 { margin:24px 0 16px 0; color:#d32f2f; font-size:1.1rem; font-weight:600; }
+#my-reservations h3:first-child { margin-top:0; }
+
+.reservation-card { 
+  background:#fff; 
+  padding:18px; 
+  border-radius:10px; 
+  margin-bottom:14px; 
+  border-left:5px solid; 
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  display:grid;
+  grid-template-columns: 1fr auto;
+  align-items:center;
+  gap:20px;
+  transition:all 0.3s ease;
+}
+
+.reservation-card:hover { box-shadow:0 6px 16px rgba(0,0,0,0.1); }
+
+.reservation-card.pendiente { border-left-color:#f59e0b; background:linear-gradient(135deg, #fffbeb 0%, #fff 100%); }
+.reservation-card.pendiente .status-badge { background:#f59e0b; }
+
+.reservation-card.aprobada { border-left-color:#10b981; background:linear-gradient(135deg, #f0fdf4 0%, #fff 100%); }
+.reservation-card.aprobada .status-badge { background:#10b981; }
+
+.reservation-card.confirmada { border-left-color:#8b5cf6; background:linear-gradient(135deg, #f3e8ff 0%, #fff 100%); }
+.reservation-card.confirmada .status-badge { background:#8b5cf6; }
+
+.reservation-card.cancelada { border-left-color:#ef4444; background:linear-gradient(135deg, #fef2f2 0%, #fff 100%); }
+.reservation-card.cancelada .status-badge { background:#ef4444; }
+
+.reservation-info { display:flex; flex-direction:column; gap:8px; }
+.reservation-info h4 { margin:0; color:#d32f2f; font-size:1.05rem; font-weight:600; }
+.reservation-info p { margin:0; color:#666; font-size:0.95rem; }
+.reservation-info .fecha { font-weight:500; color:#d32f2f; }
+.reservation-info .hora { color:#666; font-size:0.9rem; }
+
+.status-badge { 
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 16px; 
+  border-radius:6px; 
+  color:#fff; 
+  font-weight:600; 
+  font-size:0.9rem;
+  white-space:nowrap;
+  text-transform:capitalize;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Controles y filtros */
+.controls { 
+  max-width:1200px; 
+  margin:0 auto; 
+  padding:14px 20px; 
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.tag-filters { display:flex; gap:8px; }
+.tag { 
+  padding:8px 14px; 
+  border-radius:20px; 
+  background:#e5e7eb; 
+  border:none; 
+  cursor:pointer;
+  font-size:0.9rem;
+  font-weight:500;
+  color:#374151;
+  transition:all 0.2s ease;
+}
+.tag:hover { background:#d1d5db; }
+.tag.active { background:#d32f2f; color:#fff; }
+
+/* Schedule section */
+.schedule-section { max-width:1200px; margin:20px auto; padding:20px; }
+.schedule-section h3 { margin:0 0 16px 0; color:#d32f2f; font-size:1.1rem; font-weight:600; }
+.schedule-controls { display:flex; gap:16px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+.schedule-controls input, .schedule-controls select { 
+  padding:8px 12px; 
+  border:1px solid #d1d5db; 
+  border-radius:6px; 
+  font-size:0.95rem;
+}
+#schedule-grid { border:1px solid #e5e7eb; background:#fff; padding:16px; border-radius:8px; }
+
+/* Carrusel */
+.carousel-section { max-width:1200px; margin:20px auto; padding:20px; }
+.carousel-section h3 { margin:0 0 16px 0; color:#d32f2f; font-size:1.1rem; font-weight:600; }
+.carousel { display:flex; align-items:center; gap:8px; }
+.carousel-btn { background:#d32f2f; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.carousel-track { display:flex; gap:12px; overflow:auto; scroll-behavior:smooth; padding:8px; flex:1; }
+.carousel-item { min-width:220px; border-radius:8px; background:#fff; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); cursor:pointer; }
+.carousel-item img { width:100%; height:120px; object-fit:cover; border-radius:6px; }
+
+section { padding:0 20px; }
+section h2 { color:#d32f2f; font-size:1.3rem; margin:24px 0 16px 0; max-width:1200px; margin-left:auto; margin-right:auto; }

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detalle de sala - Sistema de Reservas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/rooms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; background: #d9ead9; }
+    main { flex: 1; padding: 24px 16px; }
+    
+    .page-detail { 
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      margin-bottom: 24px;
+      padding: 20px;
+      width: 90%;
+      max-width: none;
+      margin-left: auto;
+      margin-right: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 2px solid #4db8a8;
+      min-height: 70vh;
+    }
+    .detail-image {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding-right: 20px;
+      border-right: 1px solid #e5e5e5;
+    }
+    .detail-info-section {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 20px;
+      border-right: 1px solid #e5e5e5;
+    }
+    .detail-slots-section {
+      grid-column: 3;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 20px;
+    }
+    .detail-image img { 
+      max-width: 100%;
+      height: auto;
+      max-height: 350px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg,  #2E7D32 0%, #37813b);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+      margin-top: auto;
+      border-top: 4px solid #7cb342;
+    }
+    footer .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    footer .footer-logo img {
+      height: 40px;
+      opacity: 0.9;
+    }
+    footer .footer-text {
+      flex: 1;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    footer .footer-text strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    footer .footer-info {
+      text-align: right;
+      font-size: 0.85rem;
+    }
+    
+    @media (max-width: 768px) {
+      .page-detail { grid-template-columns: 1fr; gap: 16px; }
+      footer .footer-content { flex-direction: column; }
+      footer .footer-text { text-align: center; }
+      footer .footer-info { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-navbar" style="background: linear-gradient(90deg, #2E7D32 0%, #388e3c 100%);">
+    <div class="nav-left">
+      <div class="site-logo">
+        <img src="https://www.uniamazonia.edu.co/inicio/images/Programas/LogoSuperior.jpg" alt="UA logo" />
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="user-name" id="user-info"></div>
+      <button class="btn logout" id="logout-btn">Cerrar sesión</button>
+    </div>
+    <div class="navbar-texture"></div>
+  </header>
+  <main>
+    <div id="room-root" class="room-detail-page" style="padding:18px;"></div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://www.uniamazonia.edu.co/inicio/images/Programas/LogoSuperior.jpg" alt="UA logo" />
+      </div>
+      <div class="footer-text">
+        <strong>Universidad de la Amazonia</strong>
+        Sistema de Reserva de Salas Académicas
+      </div>
+      <div class="footer-info">
+        <div>© 2026 - Todos los derechos reservados</div>
+        <div style="font-size:0.8rem; margin-top:4px;">Florencia, Caquetá, Colombia</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/sala.js"></script>
+</body>
+</html>
